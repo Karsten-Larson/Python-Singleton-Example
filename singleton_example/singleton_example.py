@@ -1,18 +1,18 @@
 import reflex as rx
-from .counter import Counter
+from .counter import ThreadSafeCounter
 
 
 class State(rx.State):
     # This pulls the initial value from the Singleton
-    count: int = Counter().get_count()
+    count: int = ThreadSafeCounter().get_count()
 
     def handle_click(self):
         """Increments the Singleton and updates local state."""
-        self.count = Counter().increment_count()
+        self.count = ThreadSafeCounter().increment_count()
 
     def refresh_count(self):
         """Periodic check to sync with the Singleton."""
-        self.count = Counter().get_count()
+        self.count = ThreadSafeCounter().get_count()
 
 def index() -> rx.Component:
     return rx.center(
